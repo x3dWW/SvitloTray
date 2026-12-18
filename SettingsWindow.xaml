@@ -1,0 +1,122 @@
+<Window x:Class="SvitloTray.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Світло — налаштування" Width="480" SizeToContent="Height"
+        ResizeMode="CanMinimize" WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource WindowBg}" Foreground="{DynamicResource TextPrimary}"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="14"
+        UseLayoutRounding="True">
+    <Window.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource CardBg}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Padding" Value="16,14"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="0,0,0,6"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="Foreground" Value="{DynamicResource TextTertiary}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="12,0,0,1"/>
+        </Style>
+        <Style x:Key="Suggest" TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
+            <Setter Property="MaxHeight" Value="190"/>
+            <Setter Property="Margin" Value="0,4,0,0"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+            <Setter Property="DisplayMemberPath" Value="Value"/>
+            <Setter Property="Background" Value="{DynamicResource CardBg}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStroke}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+        </Style>
+    </Window.Resources>
+
+    <StackPanel Margin="24,20,24,24">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+            <TextBlock Text="&#xE945;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="22"
+                       Foreground="{DynamicResource Accent}" VerticalAlignment="Center" Margin="0,2,10,0"/>
+            <TextBlock Text="Графік відключень" FontSize="24" FontWeight="SemiBold"
+                       FontFamily="Segoe UI Variable Display, Segoe UI"/>
+        </StackPanel>
+        <TextBlock Text="Київ · дані Yasno (ДТЕК Київські електромережі)" FontSize="13"
+                   Foreground="{DynamicResource TextSecondary}" Margin="0,0,0,18"/>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <TextBlock Text="Як визначити чергу" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="ModeAddress" Content="За адресою" GroupName="mode" IsChecked="True" MinWidth="0" Margin="0,0,24,0"/>
+                    <RadioButton x:Name="ModeManual" Content="Вибрати номер черги" GroupName="mode" MinWidth="0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" x:Name="AddressCard">
+            <StackPanel>
+                <TextBlock Text="Вулиця" Style="{StaticResource Label}"/>
+                <Grid>
+                    <TextBox x:Name="StreetBox"/>
+                    <TextBlock x:Name="StreetHint" Text="Почніть вводити, напр. Хрещатик" Style="{StaticResource Hint}"/>
+                </Grid>
+                <ListBox x:Name="StreetList" Style="{StaticResource Suggest}"/>
+
+                <TextBlock Text="Будинок" Style="{StaticResource Label}" Margin="0,14,0,6"/>
+                <Grid>
+                    <TextBox x:Name="HouseBox" IsEnabled="False"/>
+                    <TextBlock x:Name="HouseHint" Text="Спершу виберіть вулицю" Style="{StaticResource Hint}"/>
+                </Grid>
+                <ListBox x:Name="HouseList" Style="{StaticResource Suggest}"/>
+
+                <Border x:Name="ResultBox" CornerRadius="6" Padding="12,10" Margin="0,14,0,0"
+                        Background="{DynamicResource NeutralSoft}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="ResultGlyph" Text="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                   FontSize="16" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   Foreground="{DynamicResource TextSecondary}"/>
+                        <TextBlock x:Name="ResultText" Text="Виберіть вулицю та будинок" VerticalAlignment="Center"
+                                   TextWrapping="Wrap"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}" x:Name="ManualCard" Visibility="Collapsed">
+            <StackPanel>
+                <TextBlock Text="Черга (підчерга)" Style="{StaticResource Label}"/>
+                <ComboBox x:Name="GroupCombo" HorizontalAlignment="Left" MinWidth="160" MaxDropDownHeight="300"/>
+                <TextBlock Text="Номер черги вказаний у рахунку або на сайті ДТЕК / у застосунку Yasno."
+                           FontSize="12" Foreground="{DynamicResource TextTertiary}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Border Style="{StaticResource Card}">
+            <StackPanel>
+                <CheckBox x:Name="AutostartBox" Content="Запускати разом з Windows"/>
+                <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                    <CheckBox x:Name="NotifyBox" Content="Сповіщати за" VerticalAlignment="Center" MinWidth="0"/>
+                    <ComboBox x:Name="NotifyMinutes" Width="90" Margin="8,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="до відключення" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <TextBlock x:Name="ErrorText" Foreground="{DynamicResource Outage}" FontSize="13" TextWrapping="Wrap"
+                   Margin="2,4,0,0" Visibility="Collapsed"/>
+
+        <Grid Margin="0,16,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="8"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="SaveBtn" Content="Зберегти" HorizontalAlignment="Stretch" IsDefault="True"/>
+            <Button x:Name="CancelBtn" Grid.Column="2" Content="Скасувати" HorizontalAlignment="Stretch" IsCancel="True"/>
+        </Grid>
+    </StackPanel>
+</Window>
