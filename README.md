@@ -57,3 +57,7 @@ WPF + WinForms `NotifyIcon`, .NET 10. Основні файли:
 | `Yasno.cs` | клієнт API |
 | `ScheduleLogic.cs` | розрахунок поточного стану |
 | `Theme.cs` | тема Windows 11, acrylic, DWM |
+
+## Ліцензія
+
+[MIT](LICENSE)
