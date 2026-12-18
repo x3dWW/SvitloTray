@@ -19,6 +19,8 @@ public sealed class AppSettings
     public string? HouseName { get; set; }
     public bool Notify { get; set; } = true;
     public int NotifyMinutes { get; set; } = 15;
+    /// <summary>Тема віджета: "system", "light" або "dark".</summary>
+    public string Theme { get; set; } = "system";
 
     public string? AddressText =>
         Mode == "address" && !string.IsNullOrEmpty(StreetName)

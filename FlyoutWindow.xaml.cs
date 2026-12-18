@@ -43,8 +43,10 @@ public partial class FlyoutWindow : Window
 
     public void ApplyTheme()
     {
-        bool acrylic = Theme.StyleWindow(this, 3);
-        Root.SetResourceReference(Border.BackgroundProperty, acrylic ? "FlyoutTint" : "FlyoutSolid");
+        // Суцільний фон без acrylic: на прозорому фоні WPF вимикає ClearType і текст стає піксельним
+        Theme.StyleWindow(this, 0);
+        Background = Theme.Brush("FlyoutSolid");
+        Root.SetResourceReference(Border.BackgroundProperty, "FlyoutSolid");
         foreach (var t in FindTimelines(DaysPanel)) t.InvalidateVisual();
     }
 
@@ -144,10 +146,10 @@ public partial class FlyoutWindow : Window
         StatusSub.Visibility = string.IsNullOrEmpty(st.Subtitle) ? Visibility.Collapsed : Visibility.Visible;
         (string fg, string bg, string glyph) = st.State switch
         {
-            PowerState.Off => ("Outage", "OutageSoft", ""),
-            PowerState.Possible => ("Possible", "OutageSoft", ""),
-            PowerState.Soon => ("Outage", "OutageSoft", ""),
-            PowerState.On => ("Ok", "OkSoft", ""),
+            PowerState.Off => ("StatusOffFg", "StatusOffBg", ""),
+            PowerState.Possible => ("TextPrimary", "Possible", ""),
+            PowerState.Soon => ("StatusOnFg", "StatusOnBg", ""),
+            PowerState.On => ("StatusOnFg", "StatusOnBg", ""),
             _ => ("Neutral", "NeutralSoft", "")
         };
         StatusCircle.SetResourceReference(Shape_FillProperty, bg);
@@ -227,14 +229,14 @@ public partial class FlyoutWindow : Window
                         Margin = new Thickness(0, 4, 6, 0),
                         Opacity = past ? 0.5 : 1
                     };
-                    chip.SetResourceReference(Border.BackgroundProperty, "OutageSoft");
+                    chip.SetResourceReference(Border.BackgroundProperty, "PowerOffSoft");
                     var t = new TextBlock
                     {
                         Text = $"{ScheduleLogic.Hm(s)} – {ScheduleLogic.Hm(e)}{(p ? " ?" : "")}",
                         FontSize = 12,
                         TextDecorations = past ? TextDecorations.Strikethrough : null
                     };
-                    t.SetResourceReference(TextBlock.ForegroundProperty, "TextPrimary");
+                    t.SetResourceReference(TextBlock.ForegroundProperty, "ChipText");
                     chip.Child = t;
                     wrap.Children.Add(chip);
                 }

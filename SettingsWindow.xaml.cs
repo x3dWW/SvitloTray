@@ -253,6 +253,7 @@ public partial class SettingsWindow : Window
     {
         var s = new AppSettings
         {
+            Theme = Result.Theme,
             Notify = NotifyBox.IsChecked == true,
             NotifyMinutes = new[] { 5, 10, 15, 30, 60 }[Math.Max(0, NotifyMinutes.SelectedIndex)]
         };

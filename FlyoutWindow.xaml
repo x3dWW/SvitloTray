@@ -6,9 +6,11 @@
         ShowActivated="False" Background="Transparent"
         FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="13"
         Foreground="{DynamicResource TextPrimary}"
-        UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType"
+        RenderOptions.ClearTypeHint="Enabled">
     <WindowChrome.WindowChrome>
-        <WindowChrome CaptionHeight="0" GlassFrameThickness="-1" ResizeBorderThickness="0"
+        <WindowChrome CaptionHeight="0" GlassFrameThickness="0" ResizeBorderThickness="0"
                       CornerRadius="0" UseAeroCaptionButtons="False"/>
     </WindowChrome.WindowChrome>
 
@@ -102,10 +104,11 @@
                 <!-- Підвал -->
                 <Grid Margin="2,12,0,0">
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                        <Rectangle Width="10" Height="10" RadiusX="2" RadiusY="2" Fill="{DynamicResource Outage}" VerticalAlignment="Center"/>
-                        <TextBlock Text="відключення" FontSize="11" Foreground="{DynamicResource TextTertiary}" Margin="5,0,12,0"/>
-                        <Rectangle Width="10" Height="10" RadiusX="2" RadiusY="2" Fill="{DynamicResource Track}" VerticalAlignment="Center"/>
-                        <TextBlock Text="світло є" FontSize="11" Foreground="{DynamicResource TextTertiary}" Margin="5,0,0,0"/>
+                        <Rectangle Width="10" Height="10" RadiusX="2" RadiusY="2" Fill="{DynamicResource PowerOn}"
+                                   Stroke="{DynamicResource PowerOnStroke}" StrokeThickness="1" VerticalAlignment="Center"/>
+                        <TextBlock Text="світло є" FontSize="11" Foreground="{DynamicResource TextTertiary}" Margin="5,0,12,0"/>
+                        <Rectangle Width="10" Height="10" RadiusX="2" RadiusY="2" Fill="{DynamicResource PowerOff}" VerticalAlignment="Center"/>
+                        <TextBlock Text="відключення" FontSize="11" Foreground="{DynamicResource TextTertiary}" Margin="5,0,0,0"/>
                     </StackPanel>
                     <TextBlock x:Name="FooterText" FontSize="11" Foreground="{DynamicResource TextTertiary}"
                                HorizontalAlignment="Right" VerticalAlignment="Center"/>

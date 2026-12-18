@@ -24,9 +24,12 @@ public static class Theme
     public static bool AppsLight => ReadPersonalize("AppsUseLightTheme", 1) == 1;
     public static bool TaskbarLight => ReadPersonalize("SystemUsesLightTheme", 0) == 1;
 
+    /// <summary>"system", "light" або "dark".</summary>
+    public static string Mode { get; set; } = "system";
+
     public static void Apply()
     {
-        IsLight = AppsLight;
+        IsLight = Mode switch { "light" => true, "dark" => false, _ => AppsLight };
         var res = Application.Current.Resources;
         res.MergedDictionaries.Clear();
         try
@@ -39,25 +42,36 @@ public static class Theme
         catch { /* без Fluent — стандартні контроли */ }
 
         bool l = IsLight;
-        Set("TextPrimary", l ? "#E4000000" : "#FFFFFFFF");
-        Set("TextSecondary", l ? "#9E000000" : "#C5FFFFFF");
-        Set("TextTertiary", l ? "#72000000" : "#87FFFFFF");
-        Set("CardBg", l ? "#B3FFFFFF" : "#0DFFFFFF");
-        Set("CardStroke", l ? "#0F000000" : "#12FFFFFF");
-        Set("Track", l ? "#12000000" : "#17FFFFFF");
-        Set("Outage", l ? "#E0592A" : "#F7894F");
-        Set("OutageSoft", l ? "#22E0592A" : "#33F7894F");
-        Set("Possible", l ? "#9D5D00" : "#FCE100");
-        Set("Ok", l ? "#0F7B0F" : "#6CCB5F");
-        Set("OkSoft", l ? "#220F7B0F" : "#296CCB5F");
-        Set("Neutral", l ? "#72000000" : "#87FFFFFF");
-        Set("NeutralSoft", l ? "#0F000000" : "#14FFFFFF");
-        Set("FlyoutSolid", l ? "#FFF9F9F9" : "#FF2C2C2C");
-        Set("FlyoutTint", l ? "#80F3F3F3" : "#70202020");
-        Set("WindowBg", l ? "#FFF3F3F3" : "#FF202020");
-        Set("Hover", l ? "#0A000000" : "#0FFFFFFF");
-        Set("Pressed", l ? "#06000000" : "#0AFFFFFF");
-        Set("Accent", AccentHex(l));
+        // Палітра: темна — графітово-синя, світла — біла з темно-синім
+        Set("TextPrimary", l ? "#FF1A1C24" : "#FFFFFFFF");
+        Set("TextSecondary", l ? "#FF5F6370" : "#FFB4B6C0");
+        Set("TextTertiary", l ? "#FF8A8E99" : "#FF7E8190");
+        Set("CardBg", l ? "#FFFFFFFF" : "#FF2A2B36");
+        Set("CardStroke", l ? "#FFE4E5EB" : "#FF34353F");
+        Set("Track", l ? "#FFEDEFF4" : "#FF34353F");
+        Set("Outage", l ? "#FFC42B1C" : "#FFFF8A80");             // текст помилок
+        Set("Possible", l ? "#FFCDD0D8" : "#FF454653");
+        Set("Ok", l ? "#FF1A7FF0" : "#FF4DA3FF");
+        Set("OkSoft", l ? "#1F1A7FF0" : "#2E4DA3FF");
+        // Віджет: світло є / немає світла
+        Set("PowerOn", l ? "#FFE8ECF3" : "#FF1A4470");
+        Set("PowerOnStroke", l ? "#FFD5DAE4" : "#FF1A4470");
+        Set("PowerOff", l ? "#FF1B2A47" : "#FF0E0F14");
+        Set("PowerOffSoft", l ? "#FF1B2A47" : "#FF0E0F14");     // фон інтервалів
+        Set("ChipText", "#FFFFFFFF");
+        Set("StatusOnBg", l ? "#FFE8ECF3" : "#FF173A5F");
+        Set("StatusOnFg", l ? "#FF1B2A47" : "#FFFFFFFF");
+        Set("StatusOffBg", l ? "#FF1B2A47" : "#FF0E0F14");
+        Set("StatusOffFg", "#FFFFFFFF");
+        Set("NowMarker", l ? "#FF1A7FF0" : "#FF2F8CFF");
+        Set("Neutral", l ? "#FF8A8E99" : "#FF7E8190");
+        Set("NeutralSoft", l ? "#FFEDEFF4" : "#FF34353F");
+        Set("FlyoutSolid", l ? "#FFF2F2F5" : "#FF1F2029");
+        Set("FlyoutTint", l ? "#FFF2F2F5" : "#FF1F2029");
+        Set("WindowBg", l ? "#FFF2F2F5" : "#FF1F2029");
+        Set("Hover", l ? "#0F000000" : "#14FFFFFF");
+        Set("Pressed", l ? "#08000000" : "#0AFFFFFF");
+        Set("Accent", l ? "#FF1A7FF0" : "#FF4DA3FF");
         Set("OnAccent", l ? "#FFFFFFFF" : "#FF000000");
     }
 

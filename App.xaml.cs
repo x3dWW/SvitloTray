@@ -21,8 +21,11 @@ public partial class App : Application
         if (!created) { Shutdown(); return; }
 
         Snapshot = e.Args.Contains("--snapshot");
+        var settings = AppSettings.Load();
+        int t = Array.IndexOf(e.Args, "--theme");   // лише для службових скриншотів, не зберігається
+        Theme.Mode = t >= 0 && t + 1 < e.Args.Length ? e.Args[t + 1] : settings.Theme;
         Theme.Apply();
-        _tray = new TrayController(AppSettings.Load());
+        _tray = new TrayController(settings);
 
         int j = Array.IndexOf(e.Args, "--snapshot-settings");
         if (j >= 0 && j + 1 < e.Args.Length)

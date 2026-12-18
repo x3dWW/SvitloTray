@@ -168,7 +168,7 @@ public sealed class TrayController : IDisposable
                 new PointF(26, 12.5f), new PointF(17.5f, 12.5f), new PointF(21.5f, 1)
             }.Select(p => new PointF(p.X * k, p.Y * k)).ToArray();
             var fg = Theme.TaskbarLight ? Color.FromArgb(28, 28, 28) : Color.White;
-            using var b = new SolidBrush(st?.State == PowerState.Off ? Color.FromArgb(120, fg) : fg);
+            using var b = new SolidBrush(fg);
             gr.FillPolygon(b, bolt);
 
             Color? dot = st?.State switch
@@ -240,6 +240,21 @@ public sealed class TrayController : IDisposable
         menu.Items.Add(Item("Оновити", () => _ = RefreshAsync()));
         menu.Items.Add(Item("Налаштування…", OpenSettings));
         menu.Items.Add(new WF.ToolStripSeparator());
+        var themeMenu = new WF.ToolStripMenuItem("Тема") { Padding = new WF.Padding(6, 5, 6, 5) };
+        var themes = new[] { ("system", "Як у системі"), ("light", "Світла"), ("dark", "Темна") };
+        foreach (var (key, title) in themes)
+        {
+            var ti = Item(title, () => SetTheme(key));
+            ti.Tag = key;
+            themeMenu.DropDownItems.Add(ti);
+        }
+        if (themeMenu.DropDown is WF.ToolStripDropDownMenu dd)
+        {
+            dd.ShowImageMargin = false;
+            dd.Renderer = menu.Renderer;
+            dd.Padding = new WF.Padding(4);
+        }
+        menu.Items.Add(themeMenu);
         menu.Items.Add(autostart);
         menu.Items.Add(notify);
         menu.Items.Add(new WF.ToolStripSeparator());
@@ -249,6 +264,11 @@ public sealed class TrayController : IDisposable
             _flyout.HideFlyout();
             autostart.Text = (Autostart.IsEnabled ? "✓  " : "     ") + "Запускати разом з Windows";
             notify.Text = (_settings.Notify ? "✓  " : "     ") + "Сповіщати перед відключенням";
+            foreach (WF.ToolStripItem ti in themeMenu.DropDownItems)
+            {
+                var title = themes.First(t => t.Item1 == (string)ti.Tag!).Item2;
+                ti.Text = ((string)ti.Tag! == _settings.Theme ? "✓  " : "     ") + title;
+            }
         };
         var old = _icon.ContextMenuStrip;
         _icon.ContextMenuStrip = menu;
@@ -277,18 +297,28 @@ public sealed class TrayController : IDisposable
         _settingsWindow.Activate();
     }
 
+    void SetTheme(string mode)
+    {
+        _settings.Theme = mode;
+        _settings.Save();
+        ReapplyTheme();
+    }
+
+    void ReapplyTheme()
+    {
+        Theme.Mode = _settings.Theme;
+        Theme.Apply();
+        _flyout.ApplyTheme();
+        if (_flyout.IsVisible) RenderFlyout();
+        _settingsWindow?.ApplyTheme();
+        BuildMenu();
+        UpdateIcon();
+    }
+
     void OnPrefChanged(object? sender, UserPreferenceChangedEventArgs e)
     {
         if (e.Category != UserPreferenceCategory.General && e.Category != UserPreferenceCategory.Color) return;
-        _flyout.Dispatcher.BeginInvoke(() =>
-        {
-            Theme.Apply();
-            _flyout.ApplyTheme();
-            if (_flyout.IsVisible) RenderFlyout();
-            _settingsWindow?.ApplyTheme();
-            BuildMenu();
-            UpdateIcon();
-        });
+        _flyout.Dispatcher.BeginInvoke(ReapplyTheme);
     }
 
     public void Dispose()
